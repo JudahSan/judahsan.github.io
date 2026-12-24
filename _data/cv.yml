@@ -16,7 +16,7 @@ experience:
   - org: GameUp Academy (formerly GameUp Africa), Maliyo Games
     link: { text: maliyo.com, url: "https://www.maliyo.com" }
     role: Mentor
-    when: "2026"
+    when: Oct 2026
     points:
       - Mentor in Maliyo Games' game development programme, following its 2026 relaunch as GameUp Academy.
   - org: GameUp Africa, Maliyo Games
@@ -52,13 +52,14 @@ projects:
 # Also shown as the tech stack on the About page.
 skills:
   - { name: Languages, items: "Go, Ruby, Dart, JavaScript, TypeScript, C#, GDScript, SQL" }
-  - { name: Backend, items: "Ruby on Rails, PostgreSQL, Redis, REST APIs, M-Pesa payments" }
+  - { name: Backend, items: "Ruby on Rails, ERPNext, PostgreSQL, Redis, REST APIs, M-Pesa payments" }
   - { name: Mobile and web, items: "Flutter, Firebase, React, Hotwire, Tailwind CSS" }
   - { name: Games, items: "Unity, Godot, DragonRuby" }
   - { name: Infrastructure, items: "Docker, Kamal, GitHub Actions, Linux, AWS, Google Cloud" }
 education:
   - org: Multimedia University of Kenya
     role: Mathematics and Computer Science
+    when: 2017 – 2021
 certifications:
   - AWS Certified Cloud Practitioner
   - Microsoft Certified Azure Fundamentals
