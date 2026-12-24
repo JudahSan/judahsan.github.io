@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+     
+    <title>Spider · Judah M</title>
+    <meta name="description" content="A small programming language, written in Go to find out how languages work." />
+    <link rel="canonical" href="https://judahsan.github.io/work/spider/" />
+    <meta property="og:title" content="Spider · Judah M" />
+    <meta property="og:description" content="A small programming language, written in Go to find out how languages work." />
+    <meta property="og:url" content="https://judahsan.github.io/work/spider/" />
+     
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://judahsan.github.io/assets/img/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+    <script defer src="/assets/js/hunt.js"></script>
+    <link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/main.css" />
+    <link type="application/atom+xml" rel="alternate" href="https://judahsan.github.io/feed.xml" title="Judah M" /> 
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K9CZPVDRMM"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-K9CZPVDRMM");
+    </script>
+    
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="site-name" href="/">Judah M</a>
+      <nav aria-label="Main">
+           
+        <a href="/games/" aria-current="false">Games</a>
+           
+        <a href="/work/" aria-current="true">Work</a>
+           
+        <a href="/blog/" aria-current="false">Writing</a>
+           
+        <a href="/about/" aria-current="false">About</a>
+        
+      </nav>
+    </header>
+    <main id="main"><article class="prose">
+  <header>
+    <h1>Spider</h1>
+    <p class="lede">A small programming language, written in Go to find out how languages work.</p>
+    <dl class="facts">
+      
+      <div>
+        <dt>Status</dt>
+        <dd>Interpreter done, compiler in progress</dd>
+      </div>
+      
+      <div>
+        <dt>Built with</dt>
+        <dd>Go</dd>
+      </div>
+      
+    </dl>
+    
+    <p class="links"><a href="https://github.com/JudahSan/spider">Source</a></p>
+    
+  </header>
+   <p>Spider has integers, strings, arrays, hashes, conditionals, first-class functions and closures. You can try it in a REPL:</p>
+
+<div class="language-plaintext highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>&gt;&gt; let x = 5;
+&gt;&gt; let add = fn(a, b) { a + b; };
+&gt;&gt; add(x, 10);
+15
+</code></pre></div></div>
+
+<p>It follows Thorsten Ball’s <em>Writing an Interpreter in Go</em> and <em>Writing a Compiler in Go</em>, with some changes of my own.</p>
+
+<h2 id="the-interpreter">The interpreter</h2>
+
+<p>Source text goes through a lexer and a Pratt parser to become a syntax tree, and the evaluator walks that tree directly. It’s the simplest way to get a language running.</p>
+
+<h2 id="the-compiler">The compiler</h2>
+
+<p>I’m now working on a second way to run the same language: compiling it to bytecode for a small stack-based virtual machine. So far it handles arithmetic, booleans, comparisons and prefix operators. This part isn’t public yet.</p>
+
+</article>
+</main>
+    <footer class="site-footer">
+      
+      <a href="https://github.com/JudahSan">GitHub</a>
+      
+      <a href="https://www.linkedin.com/in/judah-m-136b06149">LinkedIn</a>
+      
+      <a href="https://judahsan.itch.io">itch.io</a>
+      
+      <a href="https://www.goodreads.com/user/show/108159701-uzumaki">Goodreads</a>
+      
+      <a href="https://wa.me/j_oo_da">WhatsApp</a>
+      
+      <a href="mailto:baraka.judah@gmail.com">Email</a>
+      
+      <a href="/cv/">CV</a>
+      
+    </footer>
+  </body>
+</html>

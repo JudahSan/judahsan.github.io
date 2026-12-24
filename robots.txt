@@ -1,4 +1,1 @@
-User-agent: *
-Disallow:
-
 Sitemap: https://judahsan.github.io/sitemap.xml

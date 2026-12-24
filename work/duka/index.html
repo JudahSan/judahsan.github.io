@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+     
+    <title>ARC Duka · Judah M</title>
+    <meta name="description" content="The African Ruby Community&#39;s shop. Duka is Swahili for shop." />
+    <link rel="canonical" href="https://judahsan.github.io/work/duka/" />
+    <meta property="og:title" content="ARC Duka · Judah M" />
+    <meta property="og:description" content="The African Ruby Community&#39;s shop. Duka is Swahili for shop." />
+    <meta property="og:url" content="https://judahsan.github.io/work/duka/" />
+     
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="https://judahsan.github.io/assets/img/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+    <script defer src="/assets/js/hunt.js"></script>
+    <link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/main.css" />
+    <link type="application/atom+xml" rel="alternate" href="https://judahsan.github.io/feed.xml" title="Judah M" /> 
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K9CZPVDRMM"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-K9CZPVDRMM");
+    </script>
+    
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="site-name" href="/">Judah M</a>
+      <nav aria-label="Main">
+           
+        <a href="/games/" aria-current="false">Games</a>
+           
+        <a href="/work/" aria-current="true">Work</a>
+           
+        <a href="/blog/" aria-current="false">Writing</a>
+           
+        <a href="/about/" aria-current="false">About</a>
+        
+      </nav>
+    </header>
+    <main id="main"><article class="prose">
+  <header>
+    <h1>ARC Duka</h1>
+    <p class="lede">The African Ruby Community's shop. Duka is Swahili for shop.</p>
+    <dl class="facts">
+      
+      <div>
+        <dt>Status</dt>
+        <dd>Live, open source</dd>
+      </div>
+      
+      <div>
+        <dt>Role</dt>
+        <dd>Main contributor and reviewer</dd>
+      </div>
+      
+      <div>
+        <dt>Built with</dt>
+        <dd>Rails 8, PostgreSQL, Hotwire, Avo, Kamal</dd>
+      </div>
+      
+    </dl>
+    
+    <p class="links"><a href="https://shop.rubycommunity.africa">Visit</a><a href="https://github.com/nairuby/duka">Source</a></p>
+    
+  </header>
+   <p>It sells shirts, hoodies and mugs to a community spread over several countries. I’ve worked on most of it: products and variants, the cart and checkout, orders, the admin, email and deployment. I also review much of what others contribute.</p>
+
+<h2 id="taking-m-pesa-payments">Taking M-Pesa payments</h2>
+
+<p>In Kenya a shop needs M-Pesa. The first version went through a payment provider, and getting signatures and callbacks right in production took several rounds. I <a href="/blog/2026/quikk-api/">wrote up what I learned</a>. We later moved to Safaricom’s Daraja API directly, which left fewer moving parts.</p>
+
+<p>M-Pesa confirms a payment by calling the shop back, and that callback shouldn’t be taken on trust. The shop checks the amount against the order before marking it paid. Which payment methods are switched on is decided on the server, and an order page only opens for the person who placed it.</p>
+
+</article>
+</main>
+    <footer class="site-footer">
+      
+      <a href="https://github.com/JudahSan">GitHub</a>
+      
+      <a href="https://www.linkedin.com/in/judah-m-136b06149">LinkedIn</a>
+      
+      <a href="https://judahsan.itch.io">itch.io</a>
+      
+      <a href="https://www.goodreads.com/user/show/108159701-uzumaki">Goodreads</a>
+      
+      <a href="https://wa.me/j_oo_da">WhatsApp</a>
+      
+      <a href="mailto:baraka.judah@gmail.com">Email</a>
+      
+      <a href="/cv/">CV</a>
+      
+    </footer>
+  </body>
+</html>

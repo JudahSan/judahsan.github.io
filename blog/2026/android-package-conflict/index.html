@@ -1,22 +1,178 @@
-<!DOCTYPE html PUBLIC "-//W3C//DTD HTML 4.0 Transitional//EN" "http://www.w3.org/TR/REC-html40/loose.dtd"> <html><body> <hr> <p>layout: post title: “Fixing Android’s ‘Incompatible Version Already Installed’ Error” date: 2026-07-13 02:15:00 description: “How to fix Android installation conflicts when switching between Firebase App Distribution and Google Play Console.” tags: [android, debugging] categories: [technology] tabs: true mermaid: enabled: true zoomable: true ————–</p> <p>When testing an Android app across different distribution channels, such as moving from <strong>Firebase App Distribution</strong> to the <strong>Google Play Console</strong>, you may encounter this error:</p> <blockquote> <p><em>“Another user has already installed an incompatible version of this app on this device.”</em></p> </blockquote> <p>This can be particularly common on devices with <strong>secondary users, work profiles, or other isolated profiles</strong>.</p> <h3 id="why-it-happens">Why it happens</h3> <p>Uninstalling an app from your primary profile does not necessarily remove the package from the entire device. If the app is still installed or available to another user profile, Android’s package manager can continue to treat it as installed.</p> <p>This becomes a problem when the new APK has a different <strong>signing key</strong> or an incompatible <strong>version code</strong>.</p> <p>The basic conflict looks like this:</p> <pre><code class="language-mermaid">graph TD
-    A[Firebase App Distribution Build] --&gt; B[Owner Profile]
-    A --&gt; C[Secondary / Work Profile]
-    B --&gt; D[Uninstall App]
-    D --&gt; E{Package still installed elsewhere?}
-    E --&gt;|Yes| F[Install Play Console Build]
-    F --&gt; G[Incompatible Version Error]
-</code></pre> <h3 id="fix">Fix</h3> <p>The simplest solution is to remove the application from the other profiles on the device.</p> <p><strong>1. Check your other profiles</strong></p> <p>Go to:</p> <p><strong>Settings → System → Multiple Users</strong></p> <p>Depending on the device, you may also be able to switch profiles from the Quick Settings panel.</p> <p>Check any secondary users, Guest profiles, or work profiles.</p> <p><strong>2. Find the application</strong></p> <p>In the secondary profile, open:</p> <p><strong>Settings → Apps → See all apps</strong></p> <p>Search for your application. It may still be listed even though you removed it from the primary profile.</p> <p><strong>3. Remove it for all users</strong></p> <p>Open the application’s <strong>App Info</strong> screen.</p> <p>From the three-dot menu, select:</p> <p><strong>Uninstall for all users</strong></p> <p>The exact wording can vary depending on the Android version and device manufacturer.</p> <p><strong>4. Try the installation again</strong></p> <p>Return to your primary profile and install the build from Google Play Console again.</p> <h3 id="if-it-still-doesnt-work">If it still doesn’t work</h3> <p>You can use ADB to remove the package:</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr>
-<td class="rouge-gutter gl"><pre class="lineno">1
-</pre></td> <td class="rouge-code"><pre>adb uninstall &lt;your.package.name&gt;
-</pre></td> </tr></tbody></table></code></pre></div></div> <p>You can also check which users Android knows about:</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr>
-<td class="rouge-gutter gl"><pre class="lineno">1
-</pre></td> <td class="rouge-code"><pre>adb shell pm list <span class="nb">users</span>
-</pre></td> </tr></tbody></table></code></pre></div></div> <p>And check whether the package is still installed for a particular user:</p> <div class="language-bash highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr>
-<td class="rouge-gutter gl"><pre class="lineno">1
-</pre></td> <td class="rouge-code"><pre>adb shell pm list packages <span class="nt">--user</span> &lt;user_id&gt; | <span class="nb">grep</span> &lt;your.package.name&gt;
-</pre></td> </tr></tbody></table></code></pre></div></div> <h3 id="preventing-the-problem">Preventing the problem</h3> <p>A few practices can make switching between distribution channels less painful:</p> <ul> <li> <strong>Use the same signing key</strong> where possible. Firebase and Play-distributed builds should use compatible signing credentials.</li> <li> <strong>Keep version codes increasing.</strong> Android generally prevents installing an older version over a newer one.</li> <li> <strong>Clean up unused profiles.</strong> Guest and secondary profiles can retain applications that are no longer visible from the owner profile.</li> <li> <strong>Use separate application IDs for development builds</strong> when you regularly need multiple variants installed at the same time.</li> </ul> <p>For example:</p> <div class="language-text highlighter-rouge"><div class="highlight"><pre class="highlight"><code><table class="rouge-table"><tbody><tr>
-<td class="rouge-gutter gl"><pre class="lineno">1
-2
-</pre></td> <td class="rouge-code"><pre>com.example.app
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+     
+    <title>Fixing Android&#39;s &#39;Incompatible Version Already Installed&#39; Error · Judah M</title>
+    <meta name="description" content="How to fix Android installation conflicts when switching between Firebase App Distribution and Google Play Console." />
+    <link rel="canonical" href="https://judahsan.github.io/blog/2026/android-package-conflict/" />
+    <meta property="og:title" content="Fixing Android&#39;s &#39;Incompatible Version Already Installed&#39; Error · Judah M" />
+    <meta property="og:description" content="How to fix Android installation conflicts when switching between Firebase App Distribution and Google Play Console." />
+    <meta property="og:url" content="https://judahsan.github.io/blog/2026/android-package-conflict/" />
+     
+    <meta property="og:type" content="article" />
+    <meta property="og:image" content="https://judahsan.github.io/assets/img/og.png" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="/assets/img/favicon.png" type="image/png" sizes="96x96" />
+    <link rel="apple-touch-icon" href="/assets/img/apple-touch-icon.png" />
+    <script defer src="/assets/js/hunt.js"></script>
+    <link rel="preload" href="/assets/fonts/hanken-grotesk.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="/assets/css/main.css" />
+    <link type="application/atom+xml" rel="alternate" href="https://judahsan.github.io/feed.xml" title="Judah M" /> 
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-K9CZPVDRMM"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", "G-K9CZPVDRMM");
+    </script>
+    
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="site-header">
+      <a class="site-name" href="/">Judah M</a>
+      <nav aria-label="Main">
+           
+        <a href="/games/" aria-current="false">Games</a>
+           
+        <a href="/work/" aria-current="false">Work</a>
+           
+        <a href="/blog/" aria-current="true">Writing</a>
+           
+        <a href="/about/" aria-current="false">About</a>
+        
+      </nav>
+    </header>
+    <main id="main"><article class="prose">
+  <header>
+    <h1>Fixing Android's 'Incompatible Version Already Installed' Error</h1>
+    <p class="meta"><time datetime="2026-07-13">13 July 2026</time></p>
+  </header>
+  <p>When testing an Android app across different distribution channels, such as moving from <strong>Firebase App Distribution</strong> to the <strong>Google Play Console</strong>, you may encounter this error:</p>
+
+<blockquote>
+  <p><em>“Another user has already installed an incompatible version of this app on this device.”</em></p>
+</blockquote>
+
+<p>This can be particularly common on devices with <strong>secondary users, work profiles, or other isolated profiles</strong>.</p>
+
+<h2 id="why-it-happens">Why it happens</h2>
+
+<p>Uninstalling an app from your primary profile does not necessarily remove the package from the entire device. If the app is still installed or available to another user profile, Android’s package manager can continue to treat it as installed.</p>
+
+<p>This becomes a problem when the new APK has a different <strong>signing key</strong> or an incompatible <strong>version code</strong>.</p>
+
+<p>The basic conflict looks like this:</p>
+
+<ol>
+  <li>A Firebase App Distribution build is installed for both the owner profile and a secondary or work profile.</li>
+  <li>You uninstall the app from the owner profile only.</li>
+  <li>The package is still installed in the other profile.</li>
+  <li>Installing the Play Console build fails with the incompatible version error.</li>
+</ol>
+
+<h2 id="fix">Fix</h2>
+
+<p>The simplest solution is to remove the application from the other profiles on the device.</p>
+
+<p><strong>1. Check your other profiles</strong></p>
+
+<p>Go to:</p>
+
+<p><strong>Settings → System → Multiple Users</strong></p>
+
+<p>Depending on the device, you may also be able to switch profiles from the Quick Settings panel.</p>
+
+<p>Check any secondary users, Guest profiles, or work profiles.</p>
+
+<p><strong>2. Find the application</strong></p>
+
+<p>In the secondary profile, open:</p>
+
+<p><strong>Settings → Apps → See all apps</strong></p>
+
+<p>Search for your application. It may still be listed even though you removed it from the primary profile.</p>
+
+<p><strong>3. Remove it for all users</strong></p>
+
+<p>Open the application’s <strong>App Info</strong> screen.</p>
+
+<p>From the three-dot menu, select:</p>
+
+<p><strong>Uninstall for all users</strong></p>
+
+<p>The exact wording can vary depending on the Android version and device manufacturer.</p>
+
+<p><strong>4. Try the installation again</strong></p>
+
+<p>Return to your primary profile and install the build from Google Play Console again.</p>
+
+<h2 id="if-it-still-doesnt-work">If it still doesn’t work</h2>
+
+<p>You can use ADB to remove the package:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>adb uninstall &lt;your.package.name&gt;
+</code></pre></div></div>
+
+<p>You can also check which users Android knows about:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>adb shell pm list <span class="nb">users</span>
+</code></pre></div></div>
+
+<p>And check whether the package is still installed for a particular user:</p>
+
+<div class="language-bash highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>adb shell pm list packages <span class="nt">--user</span> &lt;user_id&gt; | <span class="nb">grep</span> &lt;your.package.name&gt;
+</code></pre></div></div>
+
+<h2 id="preventing-the-problem">Preventing the problem</h2>
+
+<p>A few practices can make switching between distribution channels less painful:</p>
+
+<ul>
+  <li><strong>Use the same signing key</strong> where possible. Firebase and Play-distributed builds should use compatible signing credentials.</li>
+  <li><strong>Keep version codes increasing.</strong> Android generally prevents installing an older version over a newer one.</li>
+  <li><strong>Clean up unused profiles.</strong> Guest and secondary profiles can retain applications that are no longer visible from the owner profile.</li>
+  <li><strong>Use separate application IDs for development builds</strong> when you regularly need multiple variants installed at the same time.</li>
+</ul>
+
+<p>For example:</p>
+
+<div class="language-text highlighter-rouge"><div class="highlight"><pre tabindex="0" class="highlight"><code>com.example.app
 com.example.app.dev
-</pre></td> </tr></tbody></table></code></pre></div></div> <p>This avoids package-level conflicts altogether when testing different builds.</p> <h3 id="takeaway">Takeaway</h3> <p>If Android says another user has already installed an incompatible version, don’t assume the application is completely uninstalled.</p> <p><strong>Check the other profiles first.</strong> The package may still exist there even though it has disappeared from your primary profile.</p> </body></html>
+</code></pre></div></div>
+
+<p>This avoids package-level conflicts altogether when testing different builds.</p>
+
+<h2 id="takeaway">Takeaway</h2>
+
+<p>If Android says another user has already installed an incompatible version, don’t assume the application is completely uninstalled.</p>
+
+<p><strong>Check the other profiles first.</strong> The package may still exist there even though it has disappeared from your primary profile.</p>
+
+</article>
+<p class="back"><a href="/blog/">All writing</a></p>
+</main>
+    <footer class="site-footer">
+      
+      <a href="https://github.com/JudahSan">GitHub</a>
+      
+      <a href="https://www.linkedin.com/in/judah-m-136b06149">LinkedIn</a>
+      
+      <a href="https://judahsan.itch.io">itch.io</a>
+      
+      <a href="https://www.goodreads.com/user/show/108159701-uzumaki">Goodreads</a>
+      
+      <a href="https://wa.me/j_oo_da">WhatsApp</a>
+      
+      <a href="mailto:baraka.judah@gmail.com">Email</a>
+      
+      <a href="/cv/">CV</a>
+      
+    </footer>
+  </body>
+</html>
