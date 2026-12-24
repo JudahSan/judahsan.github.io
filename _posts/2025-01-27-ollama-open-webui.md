@@ -1,12 +1,8 @@
 ---
-layout: post
 title: Running LLMs Locally with Open Web UI and Ollama
 date: 2025-01-27 10:00:00
 description: Open Web UI and Ollama Ubuntu setup guide
 tags: ollama open-webui ai
-categories: llm
-giscus_comments: true
-tabs: true
 ---
 
 - Running LLMs Locally has been made fun and trivial with Open Web UI and Ollama
@@ -15,7 +11,7 @@ tabs: true
 
 - Opem Web UI is a feature rich, user-friendly self-hosted AI platform that allows you to interact with AI models.
 
-### Key Features of Open Web UI and Ollama
+## Key Features of Open Web UI and Ollama
 
 - **Easy to Set Up**: Open Web UI provides a simple interface for managing and interacting with local large language models (LLMs).
 - **Local Model Hosting**: Ollama allows you to host models locally, reducing dependency on external services and ensuring full control over your data.
@@ -26,7 +22,7 @@ tabs: true
 
 > [Open WebUI Documentation](https://docs.openwebui.com) and [Ollama Documentation](https://ollama.com/) provide detailed installation and usage instructions.
 
-#### Use Cases for Open Web UI and Ollama
+### Use Cases for Open Web UI and Ollama
 
 - **Personalized AI Assistants**: Run LLMs locally for creating customized personal assistants for various tasks, such as scheduling, reminders, or content generation.
 - **Data Privacy**: Host LLMs locally to ensure sensitive data does not leave your machine, offering more control and privacy.
@@ -35,7 +31,7 @@ tabs: true
 
 > "Open Web UI and Ollama together make it easy to run and manage powerful LLMs locally, enabling you to explore the full potential of AI on your own hardware."
 
-#### Installation Guide for Open Web UI and Ollama with Docker
+### Installation Guide for Open Web UI and Ollama with Docker
 
 1. **Quick Start with Docker**:
 
@@ -66,7 +62,7 @@ tabs: true
 
 🔗 After running the above, your WebUI should be available at `http://localhost:8080`.
 
-### Troubleshooting
+## Troubleshooting
 
 1. [Issue with Open Web UI not listing the models of Ollama](https://github.com/open-webui/open-webui/discussions/4376)
 

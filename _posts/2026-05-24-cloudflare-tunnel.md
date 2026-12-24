@@ -1,14 +1,8 @@
 ---
-layout: post
 title: How to Set Up Cloudflare Tunnel for Local Development
 date: 2026-05-24 11:59:00
 description: A guide on how to set up Cloudflare Tunnel for local development and expose your local server to the internet securely.
 tags: guide
-categories: technology
-tabs: true
-mermaid:
-  enabled: true
-  zoomable: true
 ---
 
 [Cloudflare Tunnel](https://developers.cloudflare.com/tunnel/) connects your infrastructure to Cloudflare through an outboud-only, [post-quantum encrypted](https://developers.cloudflare.com/ssl/post-quantum-cryptography/).
@@ -17,13 +11,13 @@ mermaid:
 
 Instead of exposing a public IP, you install a lightweight proxy that encrypts your traffic and forwards it to the server.
 
-![img.png](assets/img/cloudflare_tunnel.png)
+![img.png](/assets/img/cloudflare_tunnel.png)
 
-### Why Use Cloudflare Tunnel?
+## Why Use Cloudflare Tunnel?
 
 1. It's free.
 2. No [port forwarding](https://en.wikipedia.org/wiki/Port_forwarding) required. Works behind NAT, firewalls, or VPNs.
-3. Instant HTTPS. While Cloudflare can use Let's Encrypt, Coudflare Tunnels (especially the free trycloudflare.com quick tunnels) actually dunamically utilize Cloudflare's Edge Certificates (often issued via DigiCert, Google Truest Services, or Let's Encrypt dynamically behind the scenes.) 
+3. Instant HTTPS. While Cloudflare can use Let's Encrypt, Coudflare Tunnels (especially the free trycloudflare.com quick tunnels) actually dunamically utilize Cloudflare's Edge Certificates (often issued via DigiCert, Google Truest Services, or Let's Encrypt dynamically behind the scenes.)
 4. Temporary public URLs - Perfect for testing webhooks or sharing with teammates
 
 ## Quick Setup (5 minutes)
@@ -31,11 +25,13 @@ Instead of exposing a public IP, you install a lightweight proxy that encrypts y
 ### 1. Install cloudflared
 
 **macOS:**
+
 ```bash
 brew install cloudflared
 ```
 
 **Linux:**
+
 ```bash
 # Download binary directly (fastest)
 wget https://github.com/cloudflare/cloudflared/releases/latest/download/cloudflared-linux-amd64
@@ -44,6 +40,7 @@ sudo mv cloudflared-linux-amd64 /usr/local/bin/cloudflared
 ```
 
 **Windows:**
+
 ```powershell
 # Using winget
 winget install cloudflare.cloudflared
@@ -166,12 +163,12 @@ cloudflared tunnel --url http://localhost:3000 --log-level debug
 
 ## Troubleshooting
 
-| Issue | Solution                                                                                                                                                                          |
-|-------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| Issue                | Solution                                                                                                                                                                          |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `connection refused` | Your local server isn't running on the specified port                                                                                                                             |
-| `tunnel not found` | Create tunnel first or check name spelling                                                                                                                                        |
-| `certificate error` | Use `http://` not `https://` for local target service (eg, `cloudflared tunnel --url http://localhost:3000` as cloudflared handles the SSL encryption to the outside world itself |
-| Tunnel disconnects | Restart with `--retries 5` flag                                                                                                                                                   |
+| `tunnel not found`   | Create tunnel first or check name spelling                                                                                                                                        |
+| `certificate error`  | Use `http://` not `https://` for local target service (eg, `cloudflared tunnel --url http://localhost:3000` as cloudflared handles the SSL encryption to the outside world itself |
+| Tunnel disconnects   | Restart with `--retries 5` flag                                                                                                                                                   |
 
 ---
 

@@ -1,19 +1,13 @@
 ---
-layout: post
-title: How to Download and Boost Audio in Youtube Vidoes (Guide)
+title: How to Download and Boost Audio in YouTube Videos (Guide)
 date: 2025-12-12 11:59:00
-description: A guide on how to download and boost audio in youtube videos using youtube-dl and ffmpeg
+description: A guide on how to download and boost audio in YouTube videos using youtube-dl and ffmpeg
 tags: guide
-categories: technology
-tabs: true
-mermaid:
-  enabled: true
-  zoomable: true
 ---
 
 Sometimes the audio in YouTube videos is too quite, take [Help Bob Belong](https://youtu.be/6kGpk8-baMM?si=pvU2DPDne79zvmpa) for example. This guide shows you how to download YouTube videos and properly amplify their audio using free, open-source tools.
 
-### Download the YouTube Video
+## Download the YouTube Video
 
 **Prerequisites:**
 
@@ -25,8 +19,7 @@ Sometimes the audio in YouTube videos is too quite, take [Help Bob Belong](https
 
 1. Install `yt-dlp` and download the video
 
-{% highlight bash linenos %}
-
+```bash
 # Install yt-dlp
 
 sudo apt update
@@ -39,7 +32,7 @@ yt-dlp -f "bestvideo[ext=mp4]+bestaudio[ext=m4a]/best[ext=mp4]" "YOUTUBE_URL" -o
 # Download just audio (MP3)
 
 yt-dlp -x --audio-format mp3 "YOUTUBE_URL" -o "audio.%(ext)s"
-{% endhighlight %}
+```
 
 2. For Android users who prefer a mobile solution:
 
@@ -56,37 +49,19 @@ yt-dlp -x --audio-format mp3 "YOUTUBE_URL" -o "audio.%(ext)s"
 
 **Installation:** Available on [F-Droid](https://f-droid.org/packages/com.junkfood.seal/) or download APK from GitHub releases.
 
-```mermaid
-flowchart TD
-    A[Need to Download YouTube Video] --> B{Choose Your Platform}
-
-    B --> C[Desktop/Laptop]
-    B --> D[Android Mobile]
-    B --> E[iOS Mobile]
-
-    C --> F[Use yt-dlp<br/>Most reliable & powerful]
-    D --> G[Use Seal App<br/>yt-dlp based, no ads]
-    E --> H[Use Web Tools<br/>Online converters]
-
-    F --> I[Get input.mp4]
-    G --> I
-    H --> I
-
-    I --> J[Proceed to Audio Enhancement]
-```
+In short: use `yt-dlp` on a computer, Seal on Android, and an online converter on iOS. All three get you an `input.mp4` for the next step.
 
 ### 2: Amplify Audio with FFmpeg
 
 **Install FFmpeg if needed:**
 
-{% raw %}
-{% highlight bash %} <br /> sudo apt install ffmpeg <br /> {% endhighlight %}
-{% endraw %}
+```bash
+sudo apt install ffmpeg
+```
 
 **A: Simple Volume Boost**
 
-{% highlight bash linenos %}
-
+```bash
 # Mild boost (safe, no distortion)
 
 ffmpeg -i input.mp4 -filter:a "volume=5dB" -c:v copy output_mild.mp4
@@ -94,15 +69,13 @@ ffmpeg -i input.mp4 -filter:a "volume=5dB" -c:v copy output_mild.mp4
 # Strong boost
 
 ffmpeg -i input.mp4 -filter:a "volume=15dB" -c:v copy output_strong.mp4
-
-{% endhighlight %}
+```
 
 > Note: `-c:v copy` copies video without re-encoding (faster)
 
 **B: Loudness Normalization (Recommended)**
 
-{% highlight bash linenos %}
-
+```bash
 # Simple normalization
 
 ffmpeg -i input.mp4 -af loudnorm output.mp4
@@ -110,8 +83,7 @@ ffmpeg -i input.mp4 -af loudnorm output.mp4
 # Advanced normalization with dynamic range compression
 
 ffmpeg -i input.mp4 -af "loudnorm=I=-16:LRA=11:TP=-1.5" -c:v copy output_normalized.mp4
-
-{% endhighlight %}
+```
 
 **Parameters explained:**
 
@@ -121,18 +93,16 @@ ffmpeg -i input.mp4 -af "loudnorm=I=-16:LRA=11:TP=-1.5" -c:v copy output_normali
 
 **C: Dynamic Range Compression**
 
-{% raw %}
-{% highlight bash %} <br /> ffmpeg -i input.mp4 -af "compand=attacks=0:points=-80/-80|-30/-10|0/0" -c:v copy output_compressed.mp4 <br /> {% endhighlight %}
-{% endraw %}
+```bash
+ffmpeg -i input.mp4 -af "compand=attacks=0:points=-80/-80|-30/-10|0/0" -c:v copy output_compressed.mp4
+```
 
 ### 3. One-Liner Download and Boost
 
-{% highlight bash linenos %}
-
+```bash
 yt-dlp -f "best[ext=mp4]" "YOUTUBE_URL" -o - | \
 ffmpeg -i pipe: -af "loudnorm=I=-16:LRA=11" -c:v copy output_enhanced.mp4
-
-{% endhighlight %}
+```
 
 ### Share Your Enhanced Video
 

@@ -1,24 +1,17 @@
 ---
-
-layout: post
 title: "Fixing Android's 'Incompatible Version Already Installed' Error"
 date: 2026-07-13 02:15:00
 description: "How to fix Android installation conflicts when switching between Firebase App Distribution and Google Play Console."
 tags: [android, debugging]
-categories: [technology]
-tabs: true
-mermaid:
-enabled: true
-zoomable: true
---------------
+---
 
 When testing an Android app across different distribution channels, such as moving from **Firebase App Distribution** to the **Google Play Console**, you may encounter this error:
 
-> *"Another user has already installed an incompatible version of this app on this device."*
+> _"Another user has already installed an incompatible version of this app on this device."_
 
 This can be particularly common on devices with **secondary users, work profiles, or other isolated profiles**.
 
-### Why it happens
+## Why it happens
 
 Uninstalling an app from your primary profile does not necessarily remove the package from the entire device. If the app is still installed or available to another user profile, Android's package manager can continue to treat it as installed.
 
@@ -26,17 +19,12 @@ This becomes a problem when the new APK has a different **signing key** or an in
 
 The basic conflict looks like this:
 
-```mermaid
-graph TD
-    A[Firebase App Distribution Build] --> B[Owner Profile]
-    A --> C[Secondary / Work Profile]
-    B --> D[Uninstall App]
-    D --> E{Package still installed elsewhere?}
-    E -->|Yes| F[Install Play Console Build]
-    F --> G[Incompatible Version Error]
-```
+1. A Firebase App Distribution build is installed for both the owner profile and a secondary or work profile.
+2. You uninstall the app from the owner profile only.
+3. The package is still installed in the other profile.
+4. Installing the Play Console build fails with the incompatible version error.
 
-### Fix
+## Fix
 
 The simplest solution is to remove the application from the other profiles on the device.
 
@@ -72,7 +60,7 @@ The exact wording can vary depending on the Android version and device manufactu
 
 Return to your primary profile and install the build from Google Play Console again.
 
-### If it still doesn't work
+## If it still doesn't work
 
 You can use ADB to remove the package:
 
@@ -92,14 +80,14 @@ And check whether the package is still installed for a particular user:
 adb shell pm list packages --user <user_id> | grep <your.package.name>
 ```
 
-### Preventing the problem
+## Preventing the problem
 
 A few practices can make switching between distribution channels less painful:
 
-* **Use the same signing key** where possible. Firebase and Play-distributed builds should use compatible signing credentials.
-* **Keep version codes increasing.** Android generally prevents installing an older version over a newer one.
-* **Clean up unused profiles.** Guest and secondary profiles can retain applications that are no longer visible from the owner profile.
-* **Use separate application IDs for development builds** when you regularly need multiple variants installed at the same time.
+- **Use the same signing key** where possible. Firebase and Play-distributed builds should use compatible signing credentials.
+- **Keep version codes increasing.** Android generally prevents installing an older version over a newer one.
+- **Clean up unused profiles.** Guest and secondary profiles can retain applications that are no longer visible from the owner profile.
+- **Use separate application IDs for development builds** when you regularly need multiple variants installed at the same time.
 
 For example:
 
@@ -110,7 +98,7 @@ com.example.app.dev
 
 This avoids package-level conflicts altogether when testing different builds.
 
-### Takeaway
+## Takeaway
 
 If Android says another user has already installed an incompatible version, don't assume the application is completely uninstalled.
 

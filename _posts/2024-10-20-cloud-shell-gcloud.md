@@ -1,24 +1,21 @@
 ---
-layout: post
 title: Intro to GCP Cloud Shell and gcloud
 date: 2024-10-20 10:00:00
 description: Learn how to connect to computing resources hosted on Google Cloud via Cloud Shell with the gcloud tool.
 tags: gcp
-categories: technology
-tabs: true
 ---
 
 Part of [Google Cloud Skills Boost](https://www.cloudskillsboost.google/course_templates/621/labs/403398) labs
 
-#### Gcloud and Cloud Shell
+## Gcloud and Cloud Shell
 
 Google Cloud Shell is an online, browser-based command-line environment provided by Google Cloud Platform. It is a Debian-based virtual machine with a persistent 5 GB home directory, allowing users to manage their GCP resources and projects directly from their web browser.
 
 > [Wikipedia](https://en.wikipedia.org/wiki/Google_Cloud_Shell)
 
-### 1. [Create GCP account](https://www.geeksforgeeks.org/how-to-create-a-free-tier-account-on-gcp/)
+## 1. [Create GCP account](https://www.geeksforgeeks.org/how-to-create-a-free-tier-account-on-gcp/)
 
-### 2. Activate Cloud Shell
+## 2. Activate Cloud Shell
 
 - Click **Activate Cloud Shell** at the top of the Google Cloud console: Vite utilizes ESBuild, a Go-based bundler, for production builds. ESBuild is renowned for its incredible speed and efficiency.
 - List the active account name
@@ -48,7 +45,7 @@ gcloud config list project
 project = qwiklabs-gcp-03-e98c139c8c35
 ```
 
-### 3. Configure your environment
+## 3. Configure your environment
 
 - [Region and zones reading](https://cloud.google.com/compute/docs/regions-zones/)
 
@@ -76,7 +73,7 @@ gcloud config set compute/zone us-east1-b
 gcloud config get-value compute/zone
 ```
 
-### 4. Project info
+## 4. Project info
 
 1. View project ID
 
@@ -90,7 +87,7 @@ gcloud config get-value project
 gcloud compute project-info describe --project $(gcloud config get-value project)
 ```
 
-### 5. Setting environment variables
+## 5. Setting environment variables
 
 Environment variable define your environment and help save time when you write scripts that contain APIs or executables.
 
@@ -112,7 +109,7 @@ export ZONE=$(gcloud config get-value compute/zone)
 echo -e "PROJECT ID: $PROJECT_ID\nZONE: $ZONE"
 ```
 
-### 6. Create a virual machine with gcloud
+## 6. Create a virual machine with gcloud
 
 - `gcloud compute` allows you to manage your Compute Engine resources in a format that's simpler than the Compute Engine API.
 - `instances` create creates a new instance.
@@ -125,7 +122,7 @@ echo -e "PROJECT ID: $PROJECT_ID\nZONE: $ZONE"
 gcloud compute instances create gceinstance --machine-type e2-medium --zone $ZONE
 ```
 
-### 7. Exploring commands
+## 7. Exploring commands
 
 The gcloud tool offers simple usage guidelines that are available by adding the -h flag (for help) onto the end of any gcloud command.
 
@@ -139,7 +136,7 @@ There are global flags in gcloud that govern the behavior of commands on a per-i
 5. List your components: `gcloud component lists`
    This displays the `gcloud` components that are ready for use.
 
-### 8. Filtering command-line output
+## 8. Filtering command-line output
 
 Nifty command for displaying specifying information.
 
@@ -147,7 +144,7 @@ Nifty command for displaying specifying information.
 2. List the firewall rules for the default network: `gcloud compute firewall-rules list --filter="network='default'"`
 3. List the firewall rules for the default network where the allow rule matches an ICMP rule: `gcloud compute firewall-rules list --filter="NETWORK:'default' AND ALLOW:'icmp'"`
 
-### 9. Connecting to your VM instance
+## 9. Connecting to your VM instance
 
 1. Connect to the VM using ssh: `gcloud compute ssh gceinstance --zone $ZONE`
 2. Type `Y` to continue
@@ -155,7 +152,7 @@ Nifty command for displaying specifying information.
 4. Install nginx: `sudo apt install -y nginx`
 5. Disconnect from SSH: `exit`
 
-### 10. Update firewall rules
+## 10. Update firewall rules
 
 1. List the project's firewall rules: `gcloud compute firewall-rules list`
 2. Try accessing the nginx service running on the `gceinstance` virtual machine
@@ -181,7 +178,7 @@ Note: Communication with the virtual machine will fail as it does not have an ap
 curl http://$(gcloud compute instances list --filter=name:gcelab2 --format='value(EXTERNAL_IP)')
 ```
 
-### 10. Logs
+## 10. Logs
 
 Viewing logs is essential to understanding the working of your project. Use gcloud to access the different logs available on Google Cloud.
 

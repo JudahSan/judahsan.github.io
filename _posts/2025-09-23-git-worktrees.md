@@ -1,15 +1,9 @@
 ---
-layout: post
 title: Testing Pull Requests Locally with Git Worktrees
 date: 2025-09-23 10:00:00
 description: A step-by-step guide to using Git worktrees for PR testing.
 tags: git worktree pull-requests
-categories: technology, development
-giscus_comments: true
-tabs: true
 ---
-
-# Testing Pull Requests Locally with Git Worktrees
 
 ## Introduction
 
@@ -48,8 +42,9 @@ git config --global alias.pr '!f() {
 ```
 
 ### Prerequisites:
-- Git installed and a local clone of the repository. 
-- An upstream or origin remote pointing to the GitHub repository containing the PR. 
+
+- Git installed and a local clone of the repository.
+- An upstream or origin remote pointing to the GitHub repository containing the PR.
 - Access to the pull request.
 
 The alias automatically prefers upstream when available, falling back to origin otherwise. It fetches the PR into a local branch named pr-<number> and creates a worktree in a sibling directory.
@@ -82,7 +77,7 @@ git fetch <remote> pull/69/head:refs/heads/pr-69
 git worktree add ../pr-69 pr-69
 ```
 
-3.  Print a confirmation message. 
+3.  Print a confirmation message.
     - This keeps the instructions consistent with the alias and avoids implying that every repository uses `upstream`.
 
 Then you can:
