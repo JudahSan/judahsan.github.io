@@ -1,0 +1,11 @@
+now:
+  - { title: Designing Data-Intensive Applications, author: Martin Kleppmann }
+  - { title: Database Internals, author: Alex Petrov }
+  - { title: Writing a Compiler in Go, author: Thorsten Ball }
+  - { title: Game Programming Patterns, author: Robert Nystrom }
+  - { title: The Gamer's Brain, author: Celia Hodent }
+finished:
+  - { title: Let's Go, author: Alex Edwards }
+  - { title: Let's Go Further, author: Alex Edwards }
+  - { title: Half of a Yellow Sun, author: Chimamanda Ngozi Adichie }
+  - { title: The Secret Lives of Baba Segi's Wives, author: Lola Shoneyin }

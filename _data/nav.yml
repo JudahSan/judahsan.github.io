@@ -1,0 +1,4 @@
+- { title: Games, url: /games/ }
+- { title: Work, url: /work/ }
+- { title: Writing, url: /blog/ }
+- { title: About, url: /about/ }

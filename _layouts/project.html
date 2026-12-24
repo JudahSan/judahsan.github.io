@@ -1,0 +1,31 @@
+---
+layout: default
+---
+
+<article class="prose">
+  <header>
+    <h1>{{ page.title }}</h1>
+    <p class="lede">{{ page.description }}</p>
+    <dl class="facts">
+      {% for fact in page.facts %}
+      <div>
+        <dt>{{ fact[0] }}</dt>
+        <dd>{{ fact[1] }}</dd>
+      </div>
+      {% endfor %}
+    </dl>
+    {% if page.links %}
+    <p class="links">{% for link in page.links %}<a href="{{ link[1] }}">{{ link[0] }}</a>{% endfor %}</p>
+    {% endif %}
+  </header>
+  {% if page.shots %}
+  <div class="shots" role="group" aria-label="Screenshots" tabindex="0">
+    {% for shot in page.shots %}
+    <figure>
+      <img src="{{ shot.src | relative_url }}" alt="{{ shot.alt | escape }}" width="540" height="1170" />
+      <figcaption>{{ shot.caption }}</figcaption>
+    </figure>
+    {% endfor %}
+  </div>
+  {% endif %} {{ content | replace: 'pre class="highlight"', 'pre tabindex="0" class="highlight"' }}
+</article>

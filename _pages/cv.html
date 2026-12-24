@@ -1,0 +1,52 @@
+---
+layout: default
+title: CV
+permalink: /cv/
+description: Judah M, software developer in Nairobi. Backend, mobile and games.
+---
+
+{% assign cv = site.data.cv %}
+<div class="cv">
+  <header>
+    <h1><span class="no-print">CV</span><span class="print-only">Judah M</span></h1>
+    <p class="print-only">{{ cv.headline }} · Nairobi, Kenya</p>
+    <p class="print-only">
+      <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a> | <a href="{{ '/' | absolute_url }}">judahsan.github.io</a>
+    </p>
+    <p class="print-only">
+      <a href="https://www.linkedin.com/in/judah-m-136b06149">linkedin.com/in/judah-m-136b06149</a> |
+      <a href="https://github.com/JudahSan">github.com/JudahSan</a> | <a href="https://judahsan.itch.io">judahsan.itch.io</a>
+    </p>
+    <p class="no-print"><a href="{{ '/assets/pdf/judah_m_cv.pdf' | relative_url }}">Download as PDF</a></p>
+  </header>
+
+  <h2>Summary</h2>
+  <p>{{ cv.summary }}</p>
+
+  <h2>Work experience</h2>
+  {% for item in cv.experience %}{% include cv-entry.html item=item %}{% endfor %}
+
+  <h2>Selected projects</h2>
+  {% for item in cv.projects %}{% include cv-entry.html item=item %}{% endfor %}
+
+  <h2>Skills</h2>
+  <ul class="cv-skills">
+    {% for skill in cv.skills %}
+    <li><strong>{{ skill.name }}:</strong> {{ skill.items }}</li>
+    {% endfor %}
+    <li><strong>Spoken:</strong> {{ cv.languages }}</li>
+  </ul>
+
+  <h2>Education</h2>
+  {% for item in cv.education %}{% include cv-entry.html item=item %}{% endfor %}
+
+  <h2>Certifications</h2>
+  <ul>
+    {% for item in cv.certifications %}
+    <li>{{ item }}</li>
+    {% endfor %}
+  </ul>
+
+  <h2>Volunteering</h2>
+  {% for item in cv.volunteering %}{% include cv-entry.html item=item %}{% endfor %}
+</div>

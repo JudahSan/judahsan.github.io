@@ -1,14 +1,11 @@
 ---
-layout: post
 title: "Scraping Historical X (Twitter) Posts via Firefox Console"
 date: 2026-09-17 11:59:00
 description: How I recovered lost car review videos by scraping historical posts from X using nothing but the Firefox console and a bit of JavaScript — then cleaned and analysed the results with Go.
-img: assets/img/x-scraping-cover.png
-category: blog
 tags: [scraping, javascript, firefox, go, data]
 ---
 
-### The Motivation
+## The Motivation
 
 There's a car reviewer I used to follow religiously. They didn't review high-end cars – just ordinary, affordable cars. The kind you'd actually consider buying. But what made their videos special was the level of detail: the walkarounds, the trim and engine breakdown, the honest takes on what it's like to live with a car day to day.
 
@@ -20,7 +17,7 @@ The catch? Scrolling through years of tweets manually wasn't realistic. Third-pa
 
 ---
 
-### Why X Search Is Trickier Than It Looks
+## Why X Search Is Trickier Than It Looks
 
 Standard search queries like `youtube.com` often miss results on X because the platform rewrites every external link into its internal shortener: `t.co`. Searching for the raw domain returns almost nothing.
 
@@ -30,18 +27,18 @@ The fix is X's native filter flags. Here's the query that worked:
 from:carnversations filter:links until:2024-03-25 -filter:retweets
 ```
 
-| Operator | Function | Description |
-| --- | --- | --- |
-| `from:USERNAME` | Author Filter | Scopes the search strictly to posts created by `@carnversations`. |
-| `filter:links` | Media Filter | Matches posts containing any URL — including shortened `t.co` links. |
+| Operator           | Function         | Description                                                                                   |
+| ------------------ | ---------------- | --------------------------------------------------------------------------------------------- |
+| `from:USERNAME`    | Author Filter    | Scopes the search strictly to posts created by `@carnversations`.                             |
+| `filter:links`     | Media Filter     | Matches posts containing any URL — including shortened `t.co` links.                          |
 | `until:YYYY-MM-DD` | Date Upper Bound | Exclusive cutoff. `until:2024-03-25` includes posts up to **23:59:59 UTC on March 24, 2024**. |
-| `-filter:retweets` | Exclusion | Excludes native retweets, returning only original tweets and direct replies. |
+| `-filter:retweets` | Exclusion        | Excludes native retweets, returning only original tweets and direct replies.                  |
 
 > **Crucial step:** After running the search, switch from the **Top** tab to the **Latest** tab. This presents tweets in strict reverse chronological order, letting the script scroll cleanly backward through time.
 
 ---
 
-### Why Scraping X Is Hard
+## Why Scraping X Is Hard
 
 Modern single-page apps like X don't behave like static websites. Two challenges stand out:
 
@@ -56,7 +53,7 @@ Modern single-page apps like X don't behave like static websites. Two challenges
 
 ---
 
-### The Scraper Script
+## The Scraper Script
 
 Open **Firefox Developer Tools** (`F12` or `Ctrl + Shift + K`), paste the script into the **Console** tab, and press Enter.
 
@@ -71,9 +68,9 @@ Open **Firefox Developer Tools** (`F12` or `Ctrl + Shift + K`), paste the script
   const scrapedData = new Map();
 
   // Execution Configuration
-  const SCROLL_CYCLES = 50;       // Total number of scroll operations
-  const SCROLL_DISTANCE = 1000;   // Vertical scroll distance per cycle (pixels)
-  const PAUSE_DELAY_MS = 1500;    // Wait time for network fetch & DOM render
+  const SCROLL_CYCLES = 50; // Total number of scroll operations
+  const SCROLL_DISTANCE = 1000; // Vertical scroll distance per cycle (pixels)
+  const PAUSE_DELAY_MS = 1500; // Wait time for network fetch & DOM render
 
   console.log(`[+] Initializing scraper: ${SCROLL_CYCLES} cycles scheduled.`);
 
@@ -87,20 +84,20 @@ Open **Firefox Developer Tools** (`F12` or `Ctrl + Shift + K`), paste the script
 
     tweetElements.forEach((tweetEl) => {
       // Locate time element (contains ISO timestamp string)
-      const timeEl = tweetEl.querySelector('time');
+      const timeEl = tweetEl.querySelector("time");
 
       // Locate text wrapper container
       const textEl = tweetEl.querySelector('div[data-testid="tweetText"]');
 
       // Extract permalink from the anchor wrapping the time element
-      const permalinkEl = timeEl ? timeEl.closest('a') : null;
+      const permalinkEl = timeEl ? timeEl.closest("a") : null;
 
       if (permalinkEl && permalinkEl.href) {
         const tweetUrl = permalinkEl.href;
-        const isoDate = timeEl ? timeEl.getAttribute('datetime') : '';
+        const isoDate = timeEl ? timeEl.getAttribute("datetime") : "";
 
         // Normalize text string by converting newlines to spaces
-        const rawText = textEl ? textEl.innerText.replace(/\n/g, ' ') : '';
+        const rawText = textEl ? textEl.innerText.replace(/\n/g, " ") : "";
 
         // Extract internal links (t.co shorteners) contained within the post body
         const embeddedUrls = [];
@@ -113,7 +110,7 @@ Open **Firefox Developer Tools** (`F12` or `Ctrl + Shift + K`), paste the script
           timestamp: isoDate,
           url: tweetUrl,
           text: rawText,
-          links: embeddedUrls.join(', ')
+          links: embeddedUrls.join(", "),
         });
       }
     });
@@ -141,8 +138,8 @@ Open **Firefox Developer Tools** (`F12` or `Ctrl + Shift + K`), paste the script
   console.log(`[✔] Extraction complete. Total items: ${dataset.length}`);
 
   // Create an in-memory JSON file and trigger browser download
-  const jsonBlob = new Blob([JSON.stringify(dataset, null, 2)], { type: 'application/json' });
-  const downloadLink = document.createElement('a');
+  const jsonBlob = new Blob([JSON.stringify(dataset, null, 2)], { type: "application/json" });
+  const downloadLink = document.createElement("a");
 
   downloadLink.href = URL.createObjectURL(jsonBlob);
   downloadLink.download = `x_scraped_tweets_${Date.now()}.json`;
@@ -157,7 +154,7 @@ Open **Firefox Developer Tools** (`F12` or `Ctrl + Shift + K`), paste the script
 
 ---
 
-### Output Schema
+## Output Schema
 
 The scraper exports a JSON array of objects:
 
@@ -176,7 +173,7 @@ Each entry captures the timestamp, permalink, cleaned post text, and any embedde
 
 ---
 
-### Cleaning the Data with Go
+## Cleaning the Data with Go
 
 Raw scraped text is messy — links are often broken up by spaces, and there's a lot of noise mixed in. I wrote a small Go program to extract only the **YouTube links** from each tweet and produce a clean, focused dataset.
 
@@ -275,7 +272,7 @@ This pulls out the YouTube link from each tweet, strips the URL from the descrip
 
 ---
 
-### Exploring the Dataset with Go
+## Exploring the Dataset with Go
 
 Once the data was clean, I ran a quick exploratory analysis in Go: date range, word counts, and the most common keywords across all descriptions. It gave me a sense of what kinds of cars and themes showed up most often.
 
@@ -415,8 +412,8 @@ It was a neat little confirmation: the reviewer really did focus on the everyday
 
 ---
 
-### What I Found
+## What I Found
 
 Running this against the reviewer's timeline surfaced a long trail of teaser posts — release announcements, behind-the-scenes clips, and direct links to videos that no longer exist on their channel. Some had been replaced by re-uploads; others had vanished entirely. The scrape gave me the receipts: a documented record of what had once been published, and a clear view of what was quietly removed.
 
-It's a small win, but it scratches an itch every car enthusiast knows: when the reviews you used to window-shop with disappear, you want to know *what* disappeared — and now I do.
+It's a small win, but it scratches an itch every car enthusiast knows: when the reviews you used to window-shop with disappear, you want to know _what_ disappeared — and now I do.

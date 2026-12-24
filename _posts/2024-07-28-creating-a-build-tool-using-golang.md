@@ -1,16 +1,13 @@
 ---
-layout: post
 title: Creating A Build Tool Using Go
 date: 2024-07-28 10:00:00
-description: Crating a build tool using Go
+description: Creating a build tool using Go
 tags: golang vite
-categories: technology
-tabs: true
 ---
 
 Part of [Daniel Katungi's](https://www.linkedin.com/in/katungi/) talk during Daytona Developers Club Tour '24, Nairobi on Thurdsay July 18th
 
-#### Understanding a fully-fledged web build tool(Vite)
+## Understanding a fully-fledged web build tool(Vite)
 
 Vite is a frontend build tool that has revolutionized the development experience by leveraging native ESM capabilities of modern browsers. To fully grasp its power. Core concepts:
 
@@ -44,19 +41,17 @@ Vite is a frontend build tool that has revolutionized the development experience
 - **Rich Ecosystem**: There's a vast ecosystem of Vite plugins available for various tasks like TypeScript support, CSS preprocessors, and more.
 - [The Ultimate Guide to Using Vite Plugin for Lightning-Fast Web Development](https://www.dhiwise.com/post/the-ultimate-guide-to-using-vite-plugin-for-lightning-fast-web-development#:~:text=By%20supporting%20Rollup%20plugins%2C%20Vite,enhancing%20its%20flexibility%20and%20extensibility.)
 
-#### How It Works
+### How It Works
 
 - **Development Server**: Vite starts a development server that serves your code directly as ESM modules. The browser handles module imports efficiently.
 - **HMR**: Vite watches for changes in your code and uses WebSockets to send updates to the browser.1 Only the affected modules are reloaded, providing a fast feedback loop. [Vite In The Browser](<https://divriots.com/blog/vite-in-the-browser/#:~:text=Hot%20Module%20Reload%20(HMR),to%20the%20client%20(browser).>) [Vite Core Features](https://blog.stackblitz.com/posts/what-is-vite-introduction/#:~:text=Each%20time%20you%20change%20any,their%20effects%20on%20the%20application.)
 - **Production Build**: When building for production, Vite uses ESBuild to bundle your code into optimized chunks. Dependency pre-bundling is applied to further improve performance.
 
- <div class="col-sm mt-3 mt-md-0">
-     {% include figure.liquid loading="eager" path="assets/img/vite-image.webp" class="img-fluid rounded z-depth-1" zoomable=true %}
-</div>
+{% include figure.html src="/assets/img/vite-image.webp" alt="How Vite serves modules during development" %}
 
 > "Vite isn't just a fast bundler, it's a development powerhouse. Native ESM support and Hot Module Replacement (HMR) dramatically accelerate your development workflow, while ESBuild and dependency pre-bundling ensure your production builds fly."
 
-#### Creating a Build Tool Using Go
+### Creating a Build Tool Using Go
 
 1. **Set Up Your Go Environment:**
 
@@ -183,7 +178,7 @@ func serveProject() {
 }
 ```
 
-### Steps to Use the Build Tool
+## Steps to Use the Build Tool
 
 1. **Build the Project:**
 

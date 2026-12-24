@@ -1,0 +1,91 @@
+---
+title: About
+permalink: /about/
+description: Who I am, what I'm reading, and how to reach me.
+---
+
+<p>
+  I'm Judah, a software developer in Nairobi. Games are what I'm working towards. Day to day I'm mostly building backends and mobile apps, and the
+  African Ruby Community gets the largest share of that.
+</p>
+<p>
+  I came to Ruby through that community and stayed. I help maintain its platform, shop and conference site, review pull requests, and put together
+  workshops for people starting out. Left to my own devices I write Go.
+</p>
+<p>
+  I was a technical lead for the 2022 cohort of GameUp Africa, Maliyo Games' game development bootcamp, where I mentored learners and reviewed their
+  Unity projects. In October 2026 I came back as a mentor, now that it has become GameUp Academy.
+</p>
+<p>I also mentored on DeepLearning.AI's GANs specialization, and I've volunteered there as a course tester since 2021.</p>
+
+<dl class="facts">
+  <div>
+    <dt>Based in</dt>
+    <dd>Nairobi, Kenya (UTC+3)</dd>
+  </div>
+  <div>
+    <dt>Open to</dt>
+    <dd>Remote or hybrid work, plus talks and workshops</dd>
+  </div>
+  <div>
+    <dt>Looking for</dt>
+    <dd>Backend and game development roles</dd>
+  </div>
+</dl>
+
+<section class="section">
+  <h2>Tech stack</h2>
+  <dl class="facts facts-wide">
+    {% for skill in site.data.cv.skills %}
+    <div>
+      <dt>{{ skill.name }}</dt>
+      <dd>{{ skill.items }}</dd>
+    </div>
+    {% endfor %}
+  </dl>
+</section>
+
+<section class="section">
+  <h2>Off the clock</h2>
+  <div class="road" aria-hidden="true">
+    <svg class="truck" viewBox="0 0 104 32" width="104" height="32">
+      <rect class="trailer" x="1" y="3" width="68" height="21" rx="1.5" />
+      <path class="cab" d="M73 24V8a2 2 0 0 1 2-2h13a3 3 0 0 1 2.8 2l3.7 8.5 5 1.5a2 2 0 0 1 1.5 2V24Z" />
+      <path class="glass" d="M82 9.5h5.5l3 7H82Z" />
+      <g class="wheels">
+        <circle cx="12" cy="26" r="4.5" />
+        <circle cx="23" cy="26" r="4.5" />
+        <circle cx="79" cy="26" r="4.5" />
+        <circle cx="94" cy="26" r="4.5" />
+      </g>
+    </svg>
+  </div>
+  <p>
+    You'll probably find me hauling something across Europe in Euro Truck Simulator 2, with
+    <a href="https://open.spotify.com/playlist/5jEiUm0z7JgOHt3DSjxeRT">J-pop Supremacy</a> on Spotify. Otherwise it's orchestral music, thrillers,
+    casual chess and estate cars, or taking dead electronics apart and sometimes getting them working again.
+  </p>
+</section>
+
+<section class="section">
+  <h2>Reading</h2>
+  <ul class="rows">
+    {% for book in site.data.reading.now %}{% include row.html title=book.title text=book.author %}{% endfor %}
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Finished</h2>
+  <ul class="rows">
+    {% for book in site.data.reading.finished %}{% include row.html title=book.title text=book.author %}{% endfor %}
+  </ul>
+  <p>There's more on <a href="https://www.goodreads.com/user/show/108159701-uzumaki">my Goodreads</a>.</p>
+</section>
+
+<section class="section">
+  <h2>Contact</h2>
+  <p>
+    Email is best: <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>. I'm also on WhatsApp as
+    <a href="https://wa.me/j_oo_da">j_oo_da</a>. And here's my <a href="{{ '/cv/' | relative_url }}">CV</a>.
+  </p>
+</section>

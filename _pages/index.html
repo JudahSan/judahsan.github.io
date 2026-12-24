@@ -1,0 +1,39 @@
+---
+layout: default
+title: Judah M
+permalink: /
+---
+
+<h1 class="intro">I make games and write backend software, mostly in Go and Ruby. Based in Nairobi.</h1>
+
+<section class="section">
+  <h2>Now</h2>
+  <ul class="rows">
+    {% include row.html title="Saka Rieng" url="/games/saka-rieng/" text="A scavenger hunt game for camps, campuses and cities. On Google Play." %}
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Also working on</h2>
+  <ul class="rows">
+    {% include row.html title="African Ruby Community" url="/work/arc-platform/" text="The community platform, the shop and the RubyConf Africa site,
+    mostly in Rails." %} {% include row.html title="TMS Companion" url="/work/tms-companion/" text="A scripture memory app, on the web and on
+    Android." %}
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Low-level things</h2>
+  <ul class="rows">
+    {% include row.html title="Spider" url="/work/spider/" text="A small programming language in Go, with an interpreter and now a compiler." %} {%
+    include row.html title="CSKlub OS notes" url="/work/os-notes/" text="Working through how hardware and software meet, in public." %}
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Writing and talks</h2>
+  <ul class="rows">
+    {% include row.html title="2D game dev with DragonRuby" url="https://judahsan.itch.io/2d-game-dev-with-dragonruby" meta="Talk" %} {% for post in
+    site.posts limit: 3 %} {% assign date = post.date | date: "%b %Y" %} {% include row.html title=post.title url=post.url meta=date %} {% endfor %}
+  </ul>
+</section>
