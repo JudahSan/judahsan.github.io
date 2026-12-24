@@ -79,11 +79,13 @@ description: Who I am, what I'm reading, and how to reach me.
   <ul class="rows">
     {% for book in site.data.reading.finished %}{% include row.html title=book.title text=book.author %}{% endfor %}
   </ul>
+  <p>There's more on <a href="https://www.goodreads.com/user/show/108159701-uzumaki">my Goodreads</a>.</p>
 </section>
 
 <section class="section">
   <h2>Contact</h2>
   <p>
-    Email is best: <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>. There's also a <a href="{{ '/cv/' | relative_url }}">CV</a>.
+    Email is best: <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>. I'm also on WhatsApp as
+    <a href="https://wa.me/j_oo_da">j_oo_da</a>. And here's my <a href="{{ '/cv/' | relative_url }}">CV</a>.
   </p>
 </section>
