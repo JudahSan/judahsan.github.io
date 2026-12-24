@@ -40,13 +40,12 @@ experience:
     when: August 2021 to August 2022
     points:
       - Helped learners implement Pix2Pix and CycleGAN, reported course bugs and suggested improvements.
-      - Still volunteer as a course tester.
-  - role: Technical support engineer
-    org: UCC, Kajiado
-    when: January 2017 to December 2023
+volunteering:
+  - role: Course tester
+    org: DeepLearning.AI
+    when: 2021 to present
     points:
-      - On-call IT support for a children's home, including workstations and database backups.
-      - Ran a pilot introducing children to computers and basic programming.
+      - Test courses and report problems.
 skills:
   - { name: Languages, items: "Go, Ruby, Dart, JavaScript and TypeScript, C#, GDScript, SQL" }
   - { name: Backend, items: "Ruby on Rails, PostgreSQL, Redis, REST APIs, M-Pesa payments" }

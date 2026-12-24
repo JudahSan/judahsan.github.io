@@ -35,6 +35,18 @@ description: Judah M, software developer in Nairobi. Backend, mobile and games.
 </div>
 {% endfor %}
 
+<h2>Volunteering</h2>
+{% for item in cv.volunteering %}
+<div class="cv-entry">
+  <h3>{{ item.role }}, {{ item.org }} <span>{{ item.when }}</span></h3>
+  <ul>
+    {% for point in item.points %}
+    <li>{{ point }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endfor %}
+
 <h2>Skills</h2>
 <ul>
   {% for skill in cv.skills %}
