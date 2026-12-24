@@ -1,61 +1,73 @@
+headline: Software Developer · Backend, mobile and games
 summary: >-
   Software developer working across backend, mobile and games. Most of my current work is in Ruby on Rails
-  and Flutter, and Go is my language of choice. I built and maintain Saka Rieng, a scavenger hunt game on Google Play.
-projects:
-  - name: Saka Rieng
-    when: 2026 to present
-    url: /games/saka-rieng/
-    points:
-      - Sole developer of a real-world scavenger hunt game for Android, built with Flutter and Firebase.
-      - Hunts keep working without signal; progress is saved on the phone and synced on reconnect.
-      - Includes a quest builder, a live game master dashboard, GPS checkpoints and daily puzzles.
-  - name: TMS Companion
-    when: 2023 to present
-    url: /work/tms-companion/
-    points:
-      - Sole developer of a scripture memory app, as a React web app and a Flutter app on Google Play.
-      - Audio playback, offline search, journaling, reminders and memory games, in several languages.
-  - name: Spider
-    when: 2026
-    url: /work/spider/
-    points:
-      - A small programming language in Go with a complete interpreter and a bytecode compiler in progress.
+  and Flutter, and Go is my language of choice. I build and maintain Saka Rieng, a scavenger hunt game on
+  Google Play, and help run the African Ruby Community's platform, shop and conference site.
 experience:
-  - role: Open source developer
-    org: African Ruby Community
-    when: March 2023 to present
+  - org: African Ruby Community
+    link: { text: rubycommunity.africa, url: "https://rubycommunity.africa" }
+    role: Open Source Developer
+    when: Mar 2023 – Present
     points:
       - Leading contributor to ARC Duka, a live Rails shop; built the cart, checkout, admin and M-Pesa payments.
       - One of two main contributors to the ARC Platform; upgraded it to Rails 8 and built event registration, talk proposals and two-step sign-in.
       - Main contributor to the RubyConf Africa site; moved it to Tailwind and automated content from Google Sheets.
       - Review pull requests and wrote the Intro to Ruby and Intro to Git workshops.
-  - role: Technical lead
-    org: GameUp Africa (Maliyo Games)
-    when: August to December 2022
+  - org: GameUp Academy (formerly GameUp Africa), Maliyo Games
+    link: { text: maliyo.com, url: "https://www.maliyo.com" }
+    role: Mentor
+    when: "2026"
+    points:
+      - Mentor in Maliyo Games' game development programme, following its 2026 relaunch as GameUp Academy.
+  - org: GameUp Africa, Maliyo Games
+    link: { text: maliyo.com, url: "https://www.maliyo.com" }
+    role: Technical Lead, 2022 cohort
+    when: Aug 2022 – Dec 2022
     points:
       - Mentored bootcamp learners building Android games in Unity, and helped debug and optimise their code.
       - Reviewed more than 100 project submissions.
-  - role: Mentor, GANs specialization
-    org: DeepLearning.AI
-    when: August 2021 to August 2022
+  - org: DeepLearning.AI
+    link: { text: deeplearning.ai, url: "https://www.deeplearning.ai" }
+    role: Mentor, GANs Specialization
+    when: Aug 2021 – Aug 2022
     points:
       - Helped learners implement Pix2Pix and CycleGAN, reported course bugs and suggested improvements.
-volunteering:
-  - role: Course tester
-    org: DeepLearning.AI
-    when: 2021 to present
+projects:
+  - name: Saka Rieng
+    stack: Flutter, Riverpod, Firebase
+    link: { text: Google Play, url: "https://play.google.com/store/apps/details?id=com.sakarieng.app" }
     points:
-      - Test courses and report problems.
+      - Real-world scavenger hunt game for Android. Hunts keep working without signal, with progress saved on the phone and synced on reconnect.
+      - Includes a quest builder, a live game master dashboard, GPS checkpoints and daily puzzles.
+  - name: TMS Companion
+    stack: React, TypeScript, Flutter, Firebase
+    link: { text: tms-companion.netlify.app, url: "https://tms-companion.netlify.app" }
+    points:
+      - Scripture memory app, as an installable web app and a Flutter app on Google Play, with audio playback, offline search, journaling, reminders and memory games.
+  - name: Spider
+    stack: Go
+    link: { text: github.com/JudahSan/spider, url: "https://github.com/JudahSan/spider" }
+    points:
+      - Small programming language with a complete interpreter and a bytecode compiler in progress.
+# Also shown as the tech stack on the About page.
 skills:
-  - { name: Languages, items: "Go, Ruby, Dart, JavaScript and TypeScript, C#, GDScript, SQL" }
+  - { name: Languages, items: "Go, Ruby, Dart, JavaScript, TypeScript, C#, GDScript, SQL" }
   - { name: Backend, items: "Ruby on Rails, PostgreSQL, Redis, REST APIs, M-Pesa payments" }
   - { name: Mobile and web, items: "Flutter, Firebase, React, Hotwire, Tailwind CSS" }
   - { name: Games, items: "Unity, Godot, DragonRuby" }
   - { name: Infrastructure, items: "Docker, Kamal, GitHub Actions, Linux, AWS, Google Cloud" }
 education:
-  - Mathematics and Computer Science, Multimedia University of Kenya
+  - org: Multimedia University of Kenya
+    role: Mathematics and Computer Science
 certifications:
   - AWS Certified Cloud Practitioner
   - Microsoft Certified Azure Fundamentals
   - Google Project Management, Data Analytics and IT Support certificates
+volunteering:
+  - org: DeepLearning.AI
+    link: { text: deeplearning.ai, url: "https://www.deeplearning.ai" }
+    role: Course Tester
+    when: 2021 – Present
+    points:
+      - Test courses and report problems.
 languages: English and Kiswahili

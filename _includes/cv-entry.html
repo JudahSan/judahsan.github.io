@@ -1,0 +1,19 @@
+{% assign item = include.item %}
+<div class="cv-entry">
+  <h3>
+    <span>{{ item.org | default: item.name }}{% if item.stack %} <small>· {{ item.stack }}</small>{% endif %}</span>
+    {% if item.link %}<a href="{{ item.link.url }}">{{ item.link.text }}</a>{% endif %}
+  </h3>
+  {% if item.role %}
+  <p class="cv-role">
+    <span>{{ item.role }}</span>
+    {% if item.when %}<span>{{ item.when }}</span>{% endif %}
+  </p>
+  {% endif %} {% if item.points %}
+  <ul>
+    {% for point in item.points %}
+    <li>{{ point }}</li>
+    {% endfor %}
+  </ul>
+  {% endif %}
+</div>
