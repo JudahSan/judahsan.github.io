@@ -6,7 +6,7 @@ facts:
   Status: Ongoing
   Covers: C, x86 assembly, memory
 links:
-  Read the notes: https://csklub-os-notes.netlify.app
+  Read the notes: https://csklub-os-notes.netlify.app/hardware_software_interface/
   Source: https://github.com/JudahSan/csklub-os
 ---
 
