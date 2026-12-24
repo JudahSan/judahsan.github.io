@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# Prints the /cv/ page to assets/pdf/judah_m_cv.pdf. Needs Chromium or Chrome.
+# Run it after editing _data/cv.yml, then commit the PDF.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+browser=$(command -v google-chrome chromium chromium-browser | head -1)
+site=$(mktemp -d)
+# Snap Chromium can only write inside its own folder.
+out=$(mktemp -d "$([ -d "$HOME/snap/chromium/common" ] && echo "$HOME/snap/chromium/common" || echo /tmp)/cv.XXXXXX")
+bundle exec jekyll build --quiet --disable-disk-cache --destination "$site"
+ruby -run -e httpd "$site" -p 4177 --bind-address=127.0.0.1 >/dev/null 2>&1 &
+server=$!
+trap 'kill $server; rm -rf "$site" "$out"' EXIT
+sleep 2
+"$browser" --headless=new --disable-gpu --user-data-dir="$out/profile" --no-pdf-header-footer \
+  --virtual-time-budget=3000 --print-to-pdf="$out/cv.pdf" http://127.0.0.1:4177/cv/ 2>/dev/null
+cp "$out/cv.pdf" assets/pdf/judah_m_cv.pdf

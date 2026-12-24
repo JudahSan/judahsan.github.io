@@ -1,0 +1,8 @@
+{% assign href = include.url %} {% assign first_char = include.url | slice: 0 %} {% if first_char == '/' %}{% assign href = include.url | relative_url
+%}{% endif %}
+<li>
+  <span class="row-title"> {%- if href %}<a href="{{ href }}">{{ include.title }}</a>{% else %}{{ include.title }}{% endif -%} </span>
+  {% if include.meta %}<span class="row-meta">{{ include.meta }}</span>{% endif %} {% if include.text %}<span class="row-text"
+    >{{ include.text }}</span
+  >{% endif %}
+</li>

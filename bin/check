@@ -1,0 +1,5 @@
+#!/usr/bin/env bash
+# Checks the built site: HTML, images, and internal links. Run after a build.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+bundle exec htmlproofer "${1:-_site}" --disable-external --no-enforce-https --checks Links,Images,Scripts

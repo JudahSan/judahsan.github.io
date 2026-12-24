@@ -1,0 +1,40 @@
+---
+title: About
+permalink: /about/
+description: Who I am, what I'm reading, and how to reach me.
+---
+
+<p>
+  I'm Judah, a software developer in Nairobi. Games are what I'm working towards. Day to day I'm mostly building backends and mobile apps, and the
+  African Ruby Community gets the largest share of that.
+</p>
+<p>
+  I came to Ruby through that community and stayed. I help maintain its platform, shop and conference site, review pull requests, and put together
+  workshops for people starting out. Left to my own devices I write Go.
+</p>
+<p>Before that I mentored on DeepLearning.AI's GANs specialization, and reviewed Unity projects for GameUp Africa, the Maliyo Games bootcamp.</p>
+<p>
+  Away from work it's orchestral music, thrillers, casual chess, estate cars and Euro Truck Simulator 2. I also take dead electronics apart and
+  sometimes get them working again.
+</p>
+
+<section class="section">
+  <h2>Reading</h2>
+  <ul class="rows">
+    {% for book in site.data.reading.now %}{% include row.html title=book.title text=book.author %}{% endfor %}
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Finished</h2>
+  <ul class="rows">
+    {% for book in site.data.reading.finished %}{% include row.html title=book.title text=book.author %}{% endfor %}
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Contact</h2>
+  <p>
+    Email is best: <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>. There's also a <a href="{{ '/cv/' | relative_url }}">CV</a>.
+  </p>
+</section>

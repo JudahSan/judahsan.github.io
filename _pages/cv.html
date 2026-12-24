@@ -1,0 +1,55 @@
+---
+layout: default
+title: CV
+permalink: /cv/
+description: Judah M, software developer in Nairobi. Backend, mobile and games.
+---
+
+{% assign cv = site.data.cv %}
+<h1><span class="no-print">CV</span><span class="print-only">Judah M</span></h1>
+<p class="print-only">Nairobi, Kenya · {{ site.author.email }} · judahsan.github.io · github.com/JudahSan · linkedin.com/in/judah-m-136b06149</p>
+<p>{{ cv.summary }}</p>
+<p class="no-print"><a href="{{ '/assets/pdf/judah_m_cv.pdf' | relative_url }}">Download as PDF</a></p>
+
+<h2>Projects</h2>
+{% for item in cv.projects %}
+<div class="cv-entry">
+  <h3><a href="{{ item.url | absolute_url }}">{{ item.name }}</a> <span>{{ item.when }}</span></h3>
+  <ul>
+    {% for point in item.points %}
+    <li>{{ point }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endfor %}
+
+<h2>Experience</h2>
+{% for item in cv.experience %}
+<div class="cv-entry">
+  <h3>{{ item.role }}, {{ item.org }} <span>{{ item.when }}</span></h3>
+  <ul>
+    {% for point in item.points %}
+    <li>{{ point }}</li>
+    {% endfor %}
+  </ul>
+</div>
+{% endfor %}
+
+<h2>Skills</h2>
+<ul>
+  {% for skill in cv.skills %}
+  <li><strong>{{ skill.name }}:</strong> {{ skill.items }}</li>
+  {% endfor %}
+</ul>
+
+<h2>Education and certifications</h2>
+<ul>
+  {% for item in cv.education %}
+  <li>{{ item }}</li>
+  {% endfor %}{% for item in cv.certifications %}
+  <li>{{ item }}</li>
+  {% endfor %}
+</ul>
+
+<h2>Languages</h2>
+<p>{{ cv.languages }}</p>

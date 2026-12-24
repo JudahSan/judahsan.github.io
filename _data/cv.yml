@@ -1,171 +1,62 @@
-
-cv:
-  name: Judah M
-  label: Software Engineer | Game Dev | Open Source Contributor
-  email: baraka.judah@proton.me
-  location: Nairobi, Kenya
-  image: ""
-  summary: Judah is a highly trained software engineer with almost a decade of industry experience in technology, including leadership experience across multiple industry verticals. Passionate about solving business problems through creative technical solutions, developer mentorship, community building, cloud infrastructure, game development, and scalable software systems.
-
-  social_networks:
-    - network: GitHub
-      username: judahsan
-    - network: LinkedIn
-      username: judah-m-136b06149
-    - network: X
-      username: your-x-handle
-
-  address:
-    city: Nairobi
-    region: Nairobi County
-    countryCode: KE
-
-  sections:
-    Education:
-      - institution: Multimedia University of Kenya
-        location: Nairobi, Kenya
-        area: Mathematics & Computer Science
-        studyType: BSc
-        highlights:
-          - Focused on software engineering, computing, and mathematical foundations.
-          - Built a strong technical foundation in programming and systems thinking.
-
-    Experience:
-
-      - company: African Ruby Community
-        position: Open Source Contributor
-        location: Remote / Africa
-        start_date: 2023-03
-        end_date: present
-        summary: >
-          Contributed to the growth of Ruby and Ruby on Rails communities across Africa
-          through open-source work, conference support, and platform maintenance.
-        highlights:
-          - Maintained and reviewed code for the African Ruby Community platform.
-          - Contributed to RubyConf Africa 2024 and Mini Conf websites.
-          - Assisted with conference technical logistics and online community engagement.
-          - Improved website performance and analytics integrations.
-
-      - company: GameUp Africa
-        position: Technical Lead
-        location: Remote / Africa
-        start_date: 2022
-        end_date: 2022
-        summary: >
-          Supported an entry-level game development bootcamp by mentoring developers,
-          reviewing projects, and assisting learners with Unity game development.
-        highlights:
-          - Reviewed Unity engine code and optimized learner projects.
-          - Mentored developers on gameplay mechanics and feature implementation.
-          - Reviewed over 100 project submissions in the LMS.
-          - Supported the GameUp Africa Discord community with technical troubleshooting.
-
-      - company: DeepLearning.AI
-        position: Mentor - GAN Specialization
-        location: Remote
-        start_date: 2021
-        end_date: 2022
-        summary: >
-          Mentored learners in DeepLearning.AI's GAN Specialization program by helping
-          with debugging, implementation guidance, and community support.
-        highlights:
-          - Assisted learners with Pix2Pix and CycleGAN implementations.
-          - Reported course bugs and suggested platform improvements.
-          - Promoted ethical AI initiatives through AI for Good discussions.
-          - Completed Online Community Leadership training.
-
-    Volunteer:
-      - company: DeepLearning.AI
-        position: Tester
-        location: Remote
-        start_date: 2022
-        end_date: present
-        summary: Help test and debug course content for DeepLearning.AI's
-        highlights:
-          - Reported course bugs and suggested improvements for a better learning experience.
-
-    Awards:
-      - title: AWS Certified Cloud Practitioner
-        awarder: Amazon Web Services
-        summary: Certification validating foundational cloud computing and AWS knowledge.
-
-      - title: Google Professional Certifications
-        awarder: Google
-        summary: Multiple certifications covering cloud, digital, and technical skills.
-
-    Skills:
-      - name: Backend Development
-        level: Advanced
-        icon: fa-solid fa-server
-        keywords: "Ruby on Rails, Golang, REST APIs, Microservices, PostgreSQL, MySQL"
-
-      - name: Frontend Development
-        level: Advanced
-        icon: fa-solid fa-code
-        keywords: "React, JavaScript, TailwindCSS, HTML, CSS"
-
-      - name: DevOps & Cloud
-        level: Advanced
-        icon: fa-solid fa-cloud
-        keywords: "Docker, Kubernetes, GitHub Actions, AWS, CI/CD"
-
-      - name: Game Development
-        level: Intermediate
-        icon: fa-solid fa-gamepad
-        keywords: "Unity, Godot, Game Architecture, Gamification"
-
-    Languages:
-      - name: English
-        summary: Fluent
-
-      - name: Swahili
-        summary: Fluent
-
-    Interests:
-      - name: Software Engineering
-        icon: fa-solid fa-laptop-code
-        keywords: "Backend Systems, Cloud Infrastructure, APIs, Scalable Platforms"
-
-      - name: Game Development
-        icon: fa-solid fa-gamepad
-        keywords: "Unity, Godot, Narrative Games, Gamified Learning"
-
-      - name: Community Building
-        icon: fa-solid fa-users
-        keywords: "Mentorship, Developer Communities, African Tech Ecosystem"
-
-    Certificates:
-      - name: AWS Certified Cloud Practitioner
-        issuer: Amazon Web Services
-        icon: fa-solid fa-cloud
-
-      - name: Google Certifications
-        issuer: Google
-        icon: fa-solid fa-certificate
-
-    Projects:
-      - name: Bible Memorization Platform
-        summary: Cross-platform application for Bible memorization, songs, and learning materials with support for web, desktop, and mobile.
-        highlights:
-          - Ruby on Rails API backend
-          - Learning materials management
-          - Cross-platform architecture planning
-
-      - name: Treasure Hunt Game Platform
-        summary: Gamified clue and riddle platform inspired by interactive messaging systems and designed for immersive experiences.
-        highlights:
-          - Text-based adventure mechanics
-          - Planned support for visuals and custom game authoring tools
-          - Integration with bots and frontend game clients
-
-      - name: Community Event Platforms
-        summary: Built and maintained community-driven conference and coding platforms using Jekyll, JavaScript, and Google Sheets integrations.
-        highlights:
-          - Dynamic conference schedule rendering
-          - Google Sheets-powered CMS workflows
-          - Static-site optimization
-
-    References:
-      - name: Available Upon Request
-        icon: fa-solid fa-user
-        reference: Professional and community references available upon request.
+summary: >-
+  Software developer working across backend, mobile and games. Most of my current work is in Ruby on Rails
+  and Flutter, and Go is my language of choice. I built and maintain Saka Rieng, a scavenger hunt game on Google Play.
+projects:
+  - name: Saka Rieng
+    when: 2026 to present
+    url: /games/saka-rieng/
+    points:
+      - Sole developer of a real-world scavenger hunt game for Android, built with Flutter and Firebase.
+      - Hunts keep working without signal; progress is saved on the phone and synced on reconnect.
+      - Includes a quest builder, a live game master dashboard, GPS checkpoints and daily puzzles.
+  - name: TMS Companion
+    when: 2023 to present
+    url: /work/tms-companion/
+    points:
+      - Sole developer of a scripture memory app, as a React web app and a Flutter app on Google Play.
+      - Audio playback, offline search, journaling, reminders and memory games, in several languages.
+  - name: Spider
+    when: 2026
+    url: /work/spider/
+    points:
+      - A small programming language in Go with a complete interpreter and a bytecode compiler in progress.
+experience:
+  - role: Open source developer
+    org: African Ruby Community
+    when: March 2023 to present
+    points:
+      - Leading contributor to ARC Duka, a live Rails shop; built the cart, checkout, admin and M-Pesa payments.
+      - One of two main contributors to the ARC Platform; upgraded it to Rails 8 and built event registration, talk proposals and two-step sign-in.
+      - Main contributor to the RubyConf Africa site; moved it to Tailwind and automated content from Google Sheets.
+      - Review pull requests and wrote the Intro to Ruby and Intro to Git workshops.
+  - role: Technical lead
+    org: GameUp Africa (Maliyo Games)
+    when: August to December 2022
+    points:
+      - Mentored bootcamp learners building Android games in Unity, and helped debug and optimise their code.
+      - Reviewed more than 100 project submissions.
+  - role: Mentor, GANs specialization
+    org: DeepLearning.AI
+    when: August 2021 to August 2022
+    points:
+      - Helped learners implement Pix2Pix and CycleGAN, reported course bugs and suggested improvements.
+      - Still volunteer as a course tester.
+  - role: Technical support engineer
+    org: UCC, Kajiado
+    when: January 2017 to December 2023
+    points:
+      - On-call IT support for a children's home, including workstations and database backups.
+      - Ran a pilot introducing children to computers and basic programming.
+skills:
+  - { name: Languages, items: "Go, Ruby, Dart, JavaScript and TypeScript, C#, GDScript, SQL" }
+  - { name: Backend, items: "Ruby on Rails, PostgreSQL, Redis, REST APIs, M-Pesa payments" }
+  - { name: Mobile and web, items: "Flutter, Firebase, React, Hotwire, Tailwind CSS" }
+  - { name: Games, items: "Unity, Godot, DragonRuby" }
+  - { name: Infrastructure, items: "Docker, Kamal, GitHub Actions, Linux, AWS, Google Cloud" }
+education:
+  - Mathematics and Computer Science, Multimedia University of Kenya
+certifications:
+  - AWS Certified Cloud Practitioner
+  - Microsoft Certified Azure Fundamentals
+  - Google Project Management, Data Analytics and IT Support certificates
+languages: English and Kiswahili

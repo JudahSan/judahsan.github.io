@@ -1,0 +1,24 @@
+---
+title: Writing
+permalink: /blog/
+description: Notes on problems I've run into with software, and talks and workshops.
+---
+
+<p>Mostly problems I've run into and how I got past them.</p>
+
+<section class="section">
+  <h2>Posts</h2>
+  <ul class="rows">
+    {% for post in site.posts %} {% assign date = post.date | date: "%b %Y" %} {% include row.html title=post.title url=post.url meta=date %} {%
+    endfor %}
+  </ul>
+</section>
+
+<section class="section">
+  <h2>Talks and workshops</h2>
+  <ul class="rows">
+    {% include row.html title="2D game dev with DragonRuby" url="https://judahsan.itch.io/2d-game-dev-with-dragonruby" meta="2026" text="A Nairuby
+    talk given from inside its own demo game, Bango Bie Riders." %} {% include row.html title="African Ruby Community workshops"
+    url="https://github.com/JudahSan/workshop-arc" meta="2026" text="Lessons and challenges for Intro to Ruby and Intro to Git and GitHub." %}
+  </ul>
+</section>
