@@ -420,6 +420,89 @@ pre {
   }
 }
 
+/* The scavenger hunt, built by hunt.js */
+
+.hunt {
+  margin-bottom: 2.5rem;
+  color: var(--muted);
+}
+
+.hunt:focus {
+  outline: none;
+}
+
+.hunt p {
+  margin-bottom: 0.4rem;
+}
+
+.hunt p:not(.meta, .hunt-actions):not(:only-child) {
+  color: var(--ink);
+}
+
+.hunt button {
+  padding: 0.2rem 0;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  cursor: pointer;
+}
+
+.hunt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+}
+
+.trail {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 13rem;
+  margin-bottom: 0.9rem;
+  background: linear-gradient(90deg, var(--muted) 50%, transparent 50%) center / 8px 1px repeat-x;
+}
+
+.trail i {
+  width: 0.7rem;
+  height: 0.7rem;
+  border: 1.5px solid var(--muted);
+  border-radius: 50%;
+  background: var(--bg);
+}
+
+.trail i.found {
+  border-color: var(--accent);
+  background: var(--accent);
+}
+
+.trail b {
+  padding-left: 0.3rem;
+  background: var(--bg);
+  font-size: 1.4rem;
+  line-height: 1;
+}
+
+.trail b.found {
+  color: var(--accent);
+}
+
+.marker {
+  padding: 0 0.4rem;
+  border: 0;
+  background: none;
+  color: var(--accent);
+  font:
+    700 1.5rem/1 "Hanken Grotesk",
+    system-ui,
+    sans-serif;
+  vertical-align: -0.1em;
+  cursor: pointer;
+}
+
 /* CV */
 
 .cv-entry {
@@ -499,6 +582,8 @@ pre {
 
   .site-header,
   .site-footer,
+  .hunt,
+  .marker,
   .no-print,
   .skip {
     display: none;
